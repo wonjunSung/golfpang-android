@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "205681835045",
+    "firebase_url": "https://golfpang-fcm.firebaseio.com",
+    "project_id": "golfpang-fcm",
+    "storage_bucket": "golfpang-fcm.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205681835045:android:0dbd03b4fe11db4d",
+        "android_client_info": {
+          "package_name": "app.hybirds.golfpang"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "205681835045-1ir7n5rq1tmpi28ej0cs1162buc2homn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.hybirds.golfpang",
+            "certificate_hash": "4fa731b975392e54fec93e06e38a5936dd4bf15f"
+          }
+        },
+        {
+          "client_id": "205681835045-vqoe5p5f16fkev21qltugker409f92iq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASYbQ4i-IWcqaS58wuMXFN11fSbDmq5a0"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "205681835045-vqoe5p5f16fkev21qltugker409f92iq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205681835045:android:e10668a4ead673e9",
+        "android_client_info": {
+          "package_name": "app.hybrids.golfpang"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "205681835045-vqoe5p5f16fkev21qltugker409f92iq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASYbQ4i-IWcqaS58wuMXFN11fSbDmq5a0"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

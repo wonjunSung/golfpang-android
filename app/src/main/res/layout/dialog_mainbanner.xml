@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:orientation="vertical"
+              android:layout_width="300dp"
+              android:layout_height="wrap_content"
+              android:weightSum="10">
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="410dp"
+            android:layout_weight="5"
+    >
+        <com.smarteist.autoimageslider.SliderView
+                android:id="@+id/slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                app:sliderAnimationDuration="600"
+                app:sliderAutoCycleDirection="right"
+                app:sliderIndicatorAnimationDuration="600"
+                app:sliderIndicatorEnabled="true"
+                app:sliderIndicatorGravity="center_horizontal|bottom"
+                app:sliderIndicatorMargin="8dp"
+                app:sliderIndicatorOrientation="horizontal"
+                app:sliderIndicatorPadding="2dp"
+                app:sliderIndicatorRadius="1.7dp"
+                app:sliderIndicatorSelectedColor="#66000000"
+                app:sliderIndicatorUnselectedColor="#66ffffff"
+                app:sliderScrollTimeInSec="1"/>
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:visibility="gone">
+            <ImageButton
+                    android:id="@+id/btn_slider_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:src="@drawable/btn_slide_left"/>
+            <View android:layout_width="0dp"
+                  android:layout_height="1dp"
+                  android:layout_weight="1"/>
+            <ImageButton
+                    android:id="@+id/btn_slider_right"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:src="@drawable/btn_slide_right"/>
+        </LinearLayout>
+
+    </RelativeLayout>
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="47dp"
+            android:background="#ffffff"
+            android:paddingStart="12dp"
+            android:paddingEnd="24dp"
+            android:gravity="center">
+        <ImageView
+            android:id="@+id/img_dontwatch"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_marginEnd="9dp"
+            android:background="@drawable/checkbox"/>
+        <TextView android:id="@+id/btn_dontwatch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:stateListAnimator="@null"
+                android:textAppearance="@style/dialog_button_text_today"
+                android:text="@string/dont_watch_for_one_day"/>
+        <TextView android:id="@+id/btn_close"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/dialog_button_text"
+                android:text="@string/close"/>
+
+    </LinearLayout>
+</LinearLayout>
