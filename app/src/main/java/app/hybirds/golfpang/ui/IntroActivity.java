@@ -35,7 +35,15 @@ public class IntroActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_intro);
-        FCMService.startService(this);
+
+        // ★ 안드로이드 8.0 이상 백그라운드 제한(IllegalStateException) 크래시 방어
+        try {
+            FCMService.startService(this);
+        } catch (IllegalStateException e) {
+            android.util.Log.e("IntroActivity", "FCM 서비스 구동 제한 우회: " + e.getMessage());
+        } catch (Exception e) {
+            android.util.Log.e("IntroActivity", "FCM 서비스 오류 방어: " + e.getMessage());
+        }
 
         getBanner();
     }

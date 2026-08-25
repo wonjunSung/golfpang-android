@@ -394,27 +394,47 @@ public class WebViewWrapper {
                 if (scheme.equals(Constants.SCHEME)) {
                     nativeCall(url);
                     return true;
+
                 } else if (scheme.equals(Constants.SCHEME_TEL)) {
-                    context.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse(url)));
+                    try { // ★ 전화 걸기 예외 처리
+                        context.startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse(url)));
+                    } catch (Exception e) {
+                        android.util.Log.e("WebViewWrapper", "TEL 실행 실패: " + e.getMessage());
+                    }
                     return true;
+
                 } else if (scheme.equals(Constants.SCHEME_MAIL)) {
-                    MailTo mt = MailTo.parse(url);
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.putExtra(Intent.EXTRA_EMAIL, new String[]{mt.getTo()});
-                    intent.putExtra(Intent.EXTRA_TEXT, mt.getBody());
-                    intent.putExtra(Intent.EXTRA_SUBJECT, mt.getSubject());
-                    intent.putExtra(Intent.EXTRA_CC, mt.getCc());
-                    intent.setType("message/rfc822");
-                    context.startActivity(intent);
+                    try { // ★ 메일 쓰기 예외 처리
+                        MailTo mt = MailTo.parse(url);
+                        Intent intent = new Intent(Intent.ACTION_SEND);
+                        intent.putExtra(Intent.EXTRA_EMAIL, new String[]{mt.getTo()});
+                        intent.putExtra(Intent.EXTRA_TEXT, mt.getBody());
+                        intent.putExtra(Intent.EXTRA_SUBJECT, mt.getSubject());
+
+                        // 기존 mt.getCc()는 String인데 EXTRA_CC는 String 배열[]을 요구하여 수정한 부분
+                        if (mt.getCc() != null && !mt.getCc().isEmpty()) {
+                            intent.putExtra(Intent.EXTRA_CC, new String[]{mt.getCc()});
+                        }
+                        intent.setType("message/rfc822");
+                        context.startActivity(intent);
+                    } catch (Exception e) {
+                        android.util.Log.e("WebViewWrapper", "MAIL 실행 실패: " + e.getMessage());
+                    }
                     return true;
+
                 } else if (scheme.equals(Constants.SCHEME_SMS)) {
-                    context.startActivity(new Intent(Intent.ACTION_SENDTO, Uri.parse(url)));
+                    try { // ★ 범인이었던 SMS 예외 처리 (411번 줄)
+                        context.startActivity(new Intent(Intent.ACTION_SENDTO, Uri.parse(url)));
+                    } catch (Exception e) {
+                        android.util.Log.e("WebViewWrapper", "SMS 실행 실패: " + e.getMessage());
+                    }
                     return true;
+
                 } else if (scheme.equals(Constants.SCHEME_GEO) || scheme.equals(Constants.SCHEME_MARKET)) {
                     try {
                         context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                     } catch (Exception e) {
-                        Log.e("WebViewWrapper", "GEO/MARKET 실행 실패: " + e.getMessage());
+                        android.util.Log.e("WebViewWrapper", "GEO/MARKET 실행 실패: " + e.getMessage());
                     }
                     return true;
                 }

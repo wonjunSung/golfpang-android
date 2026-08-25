@@ -29,6 +29,8 @@ import android.webkit.WebViewClient;
 import android.widget.*;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
 import app.hybirds.golfpang.R;
 import app.hybirds.golfpang.adapter.SliderAdapter;
@@ -54,6 +56,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class MainActivity extends BaseActivity {
+
+    private final ActivityResultLauncher<String> requestPermissionLauncher =
+        registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+            if (isGranted) {
+                android.util.Log.d("Permission", "알림 권한이 허용되었습니다.");
+            } else {
+                android.util.Log.d("Permission", "알림 권한이 거부되었습니다.");
+            }
+        });
 
     private GWebView webView;
     private WebViewWrapper wrapper;
@@ -382,18 +393,9 @@ public class MainActivity extends BaseActivity {
             if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
                     != android.content.pm.PackageManager.PERMISSION_GRANTED) {
 
-                // ★ 3. 팝업 교통사고(NPE) 방지: 앱이 켜지고 1초(1000ms) 뒤에 안전하게 권한을 물어봅니다.
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        // 구형 폰에서도 에러가 나지 않는 표준 라이브러리(ActivityCompat) 사용
-                        androidx.core.app.ActivityCompat.requestPermissions(
-                                MainActivity.this,
-                                new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
-                                101
-                        );
-                    }
-                }, 1000); // 1000ms = 1초 지연
+                // ★ 3. 과거 방식(Handler 딜레이 등)은 모두 지우고, 오직 새 런처만 실행합니다!
+                requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+
             }
         }
     }
@@ -454,5 +456,20 @@ public class MainActivity extends BaseActivity {
             Uri uri = Uri.parse(url);
             return super.shouldOverrideUrlLoading(view, url);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        // 앱이 종료될 때 웹뷰 엔진을 완전히 청소해서 네이티브 메모리 누수를 막습니다.
+        if (webView != null) {
+            webView.clearHistory();
+            webView.clearCache(true);
+            webView.loadUrl("about:blank"); // 빈 페이지를 띄워서 기존 메모리 해제
+            webView.onPause();
+            webView.removeAllViews();
+            webView.destroy(); // 웹뷰 엔진 강제 종료
+            webView = null;
+        }
+        super.onDestroy();
     }
 }
